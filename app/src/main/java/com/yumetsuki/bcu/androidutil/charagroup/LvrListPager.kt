@@ -70,7 +70,8 @@ class LvrListPager : Fragment() {
 
     internal class LvRestrictionAdapter(private val c : Context, private val imgs : List<LvRestrict>) : ArrayAdapter<LvRestrict>(c, R.layout.listlayout, imgs) {
         inner class ViewHolder(row: View) {
-            val text: TextView = row.findViewById(R.id.spinnertext)
+            val id: TextView = row.findViewById(R.id.unitID)
+            val text: TextView = row.findViewById(R.id.unitname)
         }
 
 
@@ -87,7 +88,8 @@ class LvrListPager : Fragment() {
                 row = view
                 holder = row.tag as ViewHolder
             }
-            holder.text.text = StaticStore.generateIdName(imgs[pos].id, c) + " - " + imgs[pos].name.toString()
+            holder.id.text = StaticStore.generateIdName(imgs[pos].id, c)
+            holder.text.text = imgs[pos].name.toString()
 
             return row
         }

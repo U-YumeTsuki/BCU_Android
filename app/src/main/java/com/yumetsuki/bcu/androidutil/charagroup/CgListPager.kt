@@ -68,11 +68,11 @@ class CgListPager : Fragment() {
     }
 
     internal class CharaGroupAdapter(private val c : Context, private val imgs : List<CharaGroup>) : ArrayAdapter<CharaGroup>(c, R.layout.charagroup_list, imgs) {
-        inner class ViewHolder(row: View) {
+        class ViewHolder(row: View) {
             val id = row.findViewById<AutoMarquee>(R.id.CGID)!!
-            val title = row.findViewById<TextView>(R.id.cgdesc)!!
+            val title = row.findViewById<AutoMarquee>(R.id.cgdesc)!!
             val expand = row.findViewById<ImageView>(R.id.cgexpand)!!
-            val fadeout = row.findViewById<View>(R.id.cgdesc)!!
+            val fadeout = row.findViewById<View>(R.id.fadeout)!!
         }
 
 
