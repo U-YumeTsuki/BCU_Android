@@ -1330,7 +1330,7 @@ object StaticStore {
     fun getAbiIcon(ind : Int) : Bitmap {
         if (aicons == null)
             aicons = Array(Data.ABI_TOT.toInt()) { i ->
-                if (CommonStatic.getBCAssets().icon[0][i].img != null)
+                if (CommonStatic.getBCAssets().icon[0][i]?.img != null)
                     CommonStatic.getBCAssets().icon[0][i].img.bimg() as Bitmap
                 else
                     empty()
@@ -1342,7 +1342,7 @@ object StaticStore {
         if (ind >= 0) {
             if (picons2 == null)
                 picons2 = Array(Data.PROC_TOT.toInt()) { i ->
-                    if (CommonStatic.getBCAssets().icon[1][i].img != null)
+                    if (CommonStatic.getBCAssets().icon[1][i]?.img != null)
                         CommonStatic.getBCAssets().icon[1][i].img.bimg() as Bitmap
                     else
                         empty()
