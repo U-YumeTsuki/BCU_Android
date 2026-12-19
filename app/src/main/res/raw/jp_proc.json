@@ -246,7 +246,7 @@
         "abbr_name": "移動速度上昇",
         "full_name": "移動速度上昇",
         "tooltip": null,
-        "format": "体力が(health)%[(!incremental){以下で}(incremental){に近付く程}]移動速度が(_abs(mult))%に[(mult>=100){上昇}(mult<100){減少}]する",
+        "format": "体力が(health)%[(!incremental){以下で}(incremental){に近付く程}]移動速度が(_abs(mult))%[(mult>=0){上昇}(mult<0){減少}]する",
         "class": {
             "health": {
                 "name": "体力%",
@@ -278,7 +278,7 @@
         "abbr_name": "地中移動",
         "full_name": "地中移動",
         "tooltip": null,
-        "format": "感知射程に入ると(dis)の距離まで[(count<0){無制限に}(count==1){一回だけ}(count==2){二回まで}(count>2){(count)回}]潜る",
+        "format": "感知射程に入ると[(dis>0){前方}(dis<0){後方}](dis)の距離まで[(count<0){無制限に}(count==1){一回だけ}(count==2){二回まで}(count>2){(count)回}]潜る",
         "class": {
             "count": {
                 "name": "移動回数",
@@ -751,9 +751,10 @@
         "full_name": "動く攻撃",
         "tooltip": null,
         "format": [
-            "[(prob<100){(prob)%の確率で}]攻撃が[(pid){ID(_toString(pid))付きの}]移動する攻撃となり、",
-            "(dis)の距離にて(width)の攻撃範囲で生成され、",
-            "(_dispTime(time))の間(_dispTime(itv))毎に(speed)の速度で移動しながら攻撃を行う"
+			"[(prob<100){(prob)%の確率で}]攻撃が[(pid){ID(_toString(pid))付きの}]移動する攻撃となり、",
+            "(dis)の位置にて(width)の攻撃範囲で生成され、",
+            "(_dispTime(time))の間(_dispTime(itv))毎に[(!speed==0){(speed)の速度で移動しながら}(speed==0){移動せずに}]攻撃を行う",
+            "[(hit_base){(_left)攻撃は城に当たる(_right)}]"
         ],
         "class": {
             "prob": {
@@ -1250,7 +1251,7 @@
           },
           "magnif": {
             "name": "HP倍率を考える",
-            "tooltip": "発動するとスーパー装甲のHPが実体のHP倍率の影響を受けるようになる"
+            "tooltip": "発動するとスーパー装甲のHPがキャラのHP倍率の影響を受けるようになる"
           }
         }
       },
@@ -1282,7 +1283,7 @@
             },
             "magnif": {
                 "name": "HP倍率を考える",
-                "tooltip": "発動すると魔法盾の設定値が実体のHP倍率の影響を受けるようになる"
+                "tooltip": "発動すると魔法盾の設定値がキャラのHP倍率の影響を受けるようになる"
             }
         }
     },
@@ -1310,7 +1311,7 @@
             },
             "magnif": {
                 "name": "HP倍率を考える",
-                "tooltip": "発動するとバリアのHPが実体のHP倍率の影響を受けるようになる"
+                "tooltip": "発動するとバリアのHPがキャラのHP倍率の影響を受けるようになる"
             }
         }
     },
@@ -1595,7 +1596,7 @@
         "full_name": "遅延無効/耐性",
         "tooltip": null,
         "format": [
-            "[((_strEqual(focus,`ALL))){遅延/短縮}((_strEqual(focus,`DEBUFF))){遅延}((_strEqual(focus,`BUFF))){短縮}][(mult!=0&block!=100){[(mult==100){無効}(mult<100&mult>0){耐性}(mult<0){に脆弱}]",
+            "[(mult!=0&block!=100){[((_strEqual(focus,`ALL))){遅延/短縮}((_strEqual(focus,`DEBUFF))){遅延}((_strEqual(focus,`BUFF))){短縮}][(mult==100){無効}(mult<100&mult>0){耐性}(mult<0){に脆弱}]",
             "[(mult<100&mult>0){(_left)強度を(mult)%減らす(_right)}(mult<0){ (_left)強度が(_abs(mult))%増える(_right)}]",
             "[(block!=0&block<100){＆}]}][(block!=0){[((_strEqual(focus,`ALL))){遅延/短縮}((_strEqual(focus,`DEBUFF))){遅延}((_strEqual(focus,`BUFF))){短縮}][(block==100){ストッパー}(block<100&block>0){アブゾーバー}(block<0){強化}]",
             " (_left)強度が(_abs(block))%[(block<100&block>0){減る}(block<0){増える}](_right)}]"
